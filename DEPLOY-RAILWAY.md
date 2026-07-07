@@ -87,8 +87,12 @@ Para que el deploy funcione ya dejé listo:
 3. **Redis.** **New → Database → Add Redis.** (O Docker Image `redis:7-alpine` con volumen
    en `/data` y comando `redis-server --appendonly yes`.)
 
-4. **Gotenberg.** **New → Docker Image** → `gotenberg/gotenberg:8`.
+4. **Gotenberg.** **New → Docker Image** → `gotenberg/gotenberg:8` (mejor **fija una versión
+   concreta**, p. ej. `gotenberg/gotenberg:8.15.3`, para builds reproducibles y evitar que el
+   tag móvil traiga un LibreOffice con regresiones).
    - En **Settings → Networking**, deja solo la red privada (no hace falta dominio público).
+   - **Custom Start Command** (evita 503 por arranque en frío de LibreOffice):
+     `gotenberg --libreoffice-restart-after=10 --libreoffice-start-timeout=60s --api-timeout=120s`
    - *Fidelidad del PDF (opcional):* para que Arial/Impact no se sustituyan, en vez de la
      imagen usa **New → Empty Service → Deploy from repo** con Root Directory `deploy/gotenberg`
      (usa el Dockerfile con fuentes). Para la beta, la imagen estándar sirve.
@@ -255,6 +259,7 @@ Checklist:
 | Te desloguea tras 15 min | Cookie de refresh no viaja | Confirma `NODE_ENV=production` (activa `SameSite=None; Secure`) y que ambos usen HTTPS |
 | `Prisma ... engine ... not found` | binaryTarget faltante | Ya está `debian-openssl-3.0.x` en el schema; re-`prisma generate` en build |
 | Exportar PDF cuelga o 500 | `GOTENBERG_URL` mal | Usa `http://${{Gotenberg.RAILWAY_PRIVATE_DOMAIN}}:3000` |
+| Export 503 «exceeded the time limit» | LibreOffice tarda en el arranque en frío | Añade al start de Gotenberg `--libreoffice-start-timeout=60s --api-timeout=120s` |
 | Front no “ve” la API | `NEXT_PUBLIC_API_URL` cambió tras build | Redeploy del frontend (la var se hornea en build) |
 | Archivos exportados desaparecen | Disco efímero | Monta un Volume en `/app/storage` (§8) |
 
