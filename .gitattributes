@@ -1,0 +1,12 @@
+# Normaliza finales de línea a LF (evita ruido CRLF en Windows).
+* text=auto eol=lf
+
+# El script de arranque del contenedor debe conservar LF.
+Dockerfile text eol=lf
+
+# Binarios (no normalizar / no diff textual)
+*.docx binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.ico  binary

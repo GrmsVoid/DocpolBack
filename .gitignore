@@ -1,0 +1,37 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+*.tsbuildinfo
+
+# Entorno y secretos (NUNCA versionar)
+.env
+.env.*
+!.env.example
+
+# Almacenamiento local de dev (uploads); en prod es Volume/R2
+storage/
+
+# Prisma (BD local)
+prisma/*.db
+
+# Tests
+coverage/
+.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+~$*.docx
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Temp
+tmp/
+temp/
